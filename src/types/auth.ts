@@ -1,11 +1,15 @@
 export interface User {
-  id: string;
-  username: string;
+  id: string; // or _id, keeping id for now if frontend uses it
+  _id: string; // MongoDB ID
+  username: string; // or name
+  name: string; // Added to match likely backend usage
   email: string;
   phoneNumber: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
-  role: string;
+  role: string | { _id: string; name: string; permissions: any[] }; // string ID or populated object
+  church?: string | { _id: string; name: string };
+  avatar?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -44,11 +48,11 @@ export interface LoginResponse {
 }
 
 export type AuthAction =
-  | { type: 'AUTH_SUCCESS'; payload: LoginResponse }
-  | { type: 'AUTH_FAILURE'; payload: string }
-  | { type: 'LOGOUT' }
-  | { type: 'SET_USER'; payload: User }
-  | { type: 'CLEAR_ERROR' };
+  | { type: "AUTH_SUCCESS"; payload: LoginResponse }
+  | { type: "AUTH_FAILURE"; payload: string }
+  | { type: "LOGOUT" }
+  | { type: "SET_USER"; payload: User }
+  | { type: "CLEAR_ERROR" };
 
 export interface AuthTokens {
   accessToken: string;
